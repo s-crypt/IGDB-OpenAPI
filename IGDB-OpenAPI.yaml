@@ -1,6 +1,7 @@
-openapi: 3.0.0
+openapi: 3.2.1
 info:
   title: IGDB API
+  summary: Unofficial OpenAPI specification for the IGDB v4 video game database API
   version: 4.0.0
   contact:
     name: IGDB Support
@@ -21,6 +22,11 @@ externalDocs:
 servers:
   - url: https://api.igdb.com/v4
     description: The main base URL for the IGDB API
+tags:
+  - name: Endpoints
+    summary: IGDB v4 API Endpoints
+    description: All IGDB v4 Apicalypse POST endpoints
+    kind: nav
 paths:
   /age_ratings:
     post:
@@ -3287,7 +3293,7 @@ components:
         application/json:
           schema:
             type: object
-            description: Authorization Failure
+            description: Bad Request
             properties:
               title:
                 type: string
@@ -3296,10 +3302,10 @@ components:
                 format: int32
               cause:
                 type: string
-            example:
-              title: Invalid Field
-              status: 400
-              example: "Invalid field name: 'checksums'"
+            examples:
+              - title: Invalid Field
+                status: 400
+                cause: "Invalid field name: 'checksums'"
     AuthFailure:
       description: Authorization Failure
       content:
@@ -3318,17 +3324,17 @@ components:
                 type: string
               Docs:
                 type: string
-                format: url
+                format: uri
               Discord:
                 type: string
-                format: url
-            example:
-              message: "Authorization Failure. Have you tried:"
-              "Tip 1": "Ensure you are sending Authorization and Client-ID as headers."
-              "Tip 2": "Ensure Authorization value starts with 'Bearer ', including the space"
-              "Tip 3": "Ensure Authorization value ends with the App Access Token you generated, NOT your Client Secret."
-              Docs: "https://api-docs.igdb.com/#authentication"
-              Discord: "https://discord.gg/FrvfwQg"
+                format: uri
+            examples:
+              - message: "Authorization Failure. Have you tried:"
+                "Tip 1": "Ensure you are sending Authorization and Client-ID as headers."
+                "Tip 2": "Ensure Authorization value starts with 'Bearer ', including the space"
+                "Tip 3": "Ensure Authorization value ends with the App Access Token you generated, NOT your Client Secret."
+                Docs: "https://api-docs.igdb.com/#authentication"
+                Discord: "https://discord.gg/FrvfwQg"
     Forbidden:
       description: Forbidden
       content:
@@ -3346,11 +3352,11 @@ components:
                 type: string
               details:
                 type: string
-            example:
-              title: Forbidden
-              status: 403
-              cause: Reqest limit too high
-              details: You typed in 2500 but your maximum is 500
+            examples:
+              - title: Forbidden
+                status: 403
+                cause: Request limit too high
+                details: You typed in 2500 but your maximum is 500
     NotFound:
       description: Not Found
       content:
@@ -3367,12 +3373,14 @@ components:
               type:
                 type: string
               details:
-                type: string
-            example:
-              title: Not Found
-              status: 404
-              type: https://javalin.io/documentation#notfoundresponse
-              details: {}
+                type:
+                  - string
+                  - object
+            examples:
+              - title: Not Found
+                status: 404
+                type: https://javalin.io/documentation#notfoundresponse
+                details: {}
   schemas:
     AgeRating:
       type: object
@@ -3400,7 +3408,7 @@ components:
           $ref: "#/components/schemas/AgeRatingOrganization/properties/id"
         rating_cover_url:
           type: string
-          format: url
+          format: uri
           description: The url for the image of an age rating
         synopsis:
           type: string
@@ -3953,7 +3961,7 @@ components:
           description: The image type categorizing this artwork
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         width:
           type: integer
@@ -4049,7 +4057,7 @@ components:
           description: The ID of the image used to construct an IGDB image link
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         width:
           type: integer
@@ -4083,7 +4091,7 @@ components:
           description: The ID of the image used to construct an IGDB image link
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         width:
           type: integer
@@ -4237,7 +4245,7 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         checksum:
           $ref: "#/components/schemas/Checksum"
@@ -4326,7 +4334,7 @@ components:
           description: The ID of the image used to construct an IGDB image link
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         width:
           type: integer
@@ -4370,7 +4378,7 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         checksum:
           $ref: "#/components/schemas/Checksum"
@@ -4540,7 +4548,7 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         websites:
           type: array
@@ -4633,7 +4641,7 @@ components:
           description: The ID of the image used to construct an IGDB image link
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         width:
           type: integer
@@ -4718,7 +4726,7 @@ components:
           type: boolean
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         checksum:
           $ref: "#/components/schemas/Checksum"
@@ -4810,7 +4818,7 @@ components:
           description: The image type categorizing this cover
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         width:
           type: integer
@@ -4886,7 +4894,7 @@ components:
           description: Timezone the event is in.
         live_stream_url:
           type: string
-          format: url
+          format: uri
           description: URL to the livestream of the event.
         games:
           type: array
@@ -4927,7 +4935,7 @@ components:
           description: The ID of the image used to construct an IGDB image link
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         width:
           type: integer
@@ -4949,7 +4957,7 @@ components:
           $ref: "#/components/schemas/Event/properties/id"
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         network_type:
           $ref: "#/components/schemas/NetworkType/properties/id"
@@ -5004,7 +5012,7 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         checksum:
           $ref: "#/components/schemas/Checksum"
@@ -5048,9 +5056,8 @@ components:
         game_type:
           $ref: "#/components/schemas/GameType/properties/id"
         collection:
+          $ref: "#/components/schemas/Collection/properties/id"
           deprecated: true
-          allOf:
-            - $ref: "#/components/schemas/Collection/properties/id"
           description: DEPRECATED! Use collections instead
         collections:
           type: array
@@ -5241,7 +5248,7 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         version_parent:
           $ref: "#/components/schemas/Games/properties/id"
@@ -5426,7 +5433,7 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         checksum:
           $ref: "#/components/schemas/Checksum"
@@ -5449,7 +5456,7 @@ components:
           description: The ID of the image used to construct an IGDB image link
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         width:
           type: integer
@@ -5496,7 +5503,7 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         year:
           type: integer
@@ -5628,7 +5635,7 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         checksum:
           $ref: "#/components/schemas/Checksum"
@@ -5650,7 +5657,7 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         checksum:
           $ref: "#/components/schemas/Checksum"
@@ -5776,7 +5783,7 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         checksum:
           $ref: "#/components/schemas/Checksum"
@@ -5860,7 +5867,7 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         checksum:
           $ref: "#/components/schemas/Checksum"
@@ -5933,7 +5940,7 @@ components:
           description: The image type categorizing this logo
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         width:
           type: integer
@@ -6092,7 +6099,7 @@ components:
           description: The ID of the image used to construct an IGDB image link
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         width:
           type: integer
@@ -6162,7 +6169,7 @@ components:
           description: A short summary
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         checksum:
           $ref: "#/components/schemas/Checksum"
@@ -6224,7 +6231,7 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         versions:
           type: array
@@ -6386,7 +6393,7 @@ components:
           type: boolean
         url:
           type: string
-          format: url
+          format: uri
           description: The main platform address (URL) of the platform
         checksum:
           $ref: "#/components/schemas/Checksum"
@@ -6474,7 +6481,7 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         checksum:
           $ref: "#/components/schemas/Checksum"
@@ -6783,7 +6790,7 @@ components:
           description: The ID of the image used to construct an IGDB image link
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         width:
           type: integer
@@ -6843,7 +6850,7 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         url:
           type: string
-          format: url
+          format: uri
           description: The website address (URL) of the item
         checksum:
           $ref: "#/components/schemas/Checksum"
@@ -6867,7 +6874,7 @@ components:
           type: boolean
         url:
           type: string
-          format: url
+          format: uri
           description: The main platform address (URL) of the platform
         checksum:
           $ref: "#/components/schemas/Checksum"
