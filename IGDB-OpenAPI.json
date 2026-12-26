@@ -31,6 +31,18 @@
       "summary": "IGDB v4 API Endpoints",
       "description": "All IGDB v4 Apicalypse POST endpoints",
       "kind": "nav"
+    },
+    {
+      "name": "Utilities",
+      "summary": "Query & Export Utilities",
+      "description": "Multi-Query, endpoint record counting, and CSV Data Dumps",
+      "kind": "nav"
+    },
+    {
+      "name": "Webhooks",
+      "summary": "Webhooks",
+      "description": "Webhook registration, management, testing, and incoming event delivery",
+      "kind": "nav"
     }
   ],
   "paths": {
@@ -5138,6 +5150,579 @@
           "url": "https://api-docs.igdb.com/#website-type"
         }
       }
+    },
+    "/multiquery": {
+      "post": {
+        "security": [
+          {
+            "TwitchOAuth": [],
+            "Client-ID": []
+          }
+        ],
+        "summary": "Execute up to 10 Apicalypse queries across one or more endpoints in a single request",
+        "tags": [
+          "Utilities"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "query games/count \"Count of Games\" {\n  where rating > 80;\n};\nquery genres \"Sample Genres\" {\n  fields name;\n  limit 5;\n};\n"
+            }
+          }
+        },
+        "operationId": "RetrieveMultiQuery",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MultiQueryResult"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthFailure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "externalDocs": {
+          "description": "Official documentation:",
+          "url": "https://api-docs.igdb.com/#multi-query"
+        }
+      }
+    },
+    "/{endpoint}/count": {
+      "post": {
+        "security": [
+          {
+            "TwitchOAuth": [],
+            "Client-ID": []
+          }
+        ],
+        "summary": "Return the total count of records matching an Apicalypse filter on an endpoint",
+        "tags": [
+          "Utilities"
+        ],
+        "parameters": [
+          {
+            "name": "endpoint",
+            "in": "path",
+            "required": true,
+            "description": "IGDB v4 endpoint name (e.g. games, platforms, genres)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "where rating > 80;"
+            }
+          }
+        },
+        "operationId": "RetrieveEndpointCount",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthFailure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "externalDocs": {
+          "description": "Official documentation:",
+          "url": "https://api-docs.igdb.com/#count"
+        }
+      }
+    },
+    "/dumps": {
+      "get": {
+        "security": [
+          {
+            "TwitchOAuth": [],
+            "Client-ID": []
+          }
+        ],
+        "summary": "List available daily CSV Data Dumps (Data Partners tier only)",
+        "tags": [
+          "Utilities"
+        ],
+        "parameters": [],
+        "operationId": "ListDataDumps",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataDumpSummary"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthFailure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "externalDocs": {
+          "description": "Official documentation:",
+          "url": "https://api-docs.igdb.com/#data-dumps"
+        }
+      }
+    },
+    "/dumps/{endpoint}": {
+      "get": {
+        "security": [
+          {
+            "TwitchOAuth": [],
+            "Client-ID": []
+          }
+        ],
+        "summary": "Get presigned S3 download URL and schema for a specific endpoint CSV Data Dump (Data Partners tier only)",
+        "tags": [
+          "Utilities"
+        ],
+        "parameters": [
+          {
+            "name": "endpoint",
+            "in": "path",
+            "required": true,
+            "description": "IGDB v4 endpoint name (e.g. games)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "operationId": "RetrieveDataDump",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataDumpDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthFailure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "externalDocs": {
+          "description": "Official documentation:",
+          "url": "https://api-docs.igdb.com/#data-dumps"
+        }
+      }
+    },
+    "/webhooks": {
+      "get": {
+        "security": [
+          {
+            "TwitchOAuth": [],
+            "Client-ID": []
+          }
+        ],
+        "summary": "Retrieve all registered webhooks for the authenticated application",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [],
+        "operationId": "ListWebhooks",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Webhook"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthFailure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "externalDocs": {
+          "description": "Official documentation:",
+          "url": "https://api-docs.igdb.com/#webhooks"
+        }
+      }
+    },
+    "/webhooks/{webhook_id}": {
+      "get": {
+        "security": [
+          {
+            "TwitchOAuth": [],
+            "Client-ID": []
+          }
+        ],
+        "summary": "Retrieve a specific registered webhook by ID",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "name": "webhook_id",
+            "in": "path",
+            "required": true,
+            "description": "The unique webhook identifier",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "operationId": "RetrieveWebhook",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Webhook"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthFailure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "externalDocs": {
+          "description": "Official documentation:",
+          "url": "https://api-docs.igdb.com/#webhooks"
+        }
+      },
+      "delete": {
+        "security": [
+          {
+            "TwitchOAuth": [],
+            "Client-ID": []
+          }
+        ],
+        "summary": "Delete a registered webhook by ID",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "name": "webhook_id",
+            "in": "path",
+            "required": true,
+            "description": "The unique webhook identifier",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "operationId": "DeleteWebhook",
+        "responses": {
+          "200": {
+            "description": "Deleted webhook confirmation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Webhook"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthFailure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "externalDocs": {
+          "description": "Official documentation:",
+          "url": "https://api-docs.igdb.com/#webhooks"
+        }
+      }
+    },
+    "/{endpoint}/webhooks": {
+      "post": {
+        "security": [
+          {
+            "TwitchOAuth": [],
+            "Client-ID": []
+          }
+        ],
+        "summary": "Register or reactivate a webhook for create, update, or delete events on an endpoint",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "name": "endpoint",
+            "in": "path",
+            "required": true,
+            "description": "IGDB v4 endpoint name to subscribe to (e.g. games)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookRegistration"
+              }
+            }
+          }
+        },
+        "operationId": "RegisterWebhook",
+        "responses": {
+          "200": {
+            "description": "Newly registered or reactivated webhook",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Webhook"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthFailure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "Webhook already exists"
+          }
+        },
+        "externalDocs": {
+          "description": "Official documentation:",
+          "url": "https://api-docs.igdb.com/#webhooks"
+        }
+      }
+    },
+    "/{endpoint}/webhooks/test/{webhook_id}": {
+      "post": {
+        "security": [
+          {
+            "TwitchOAuth": [],
+            "Client-ID": []
+          }
+        ],
+        "summary": "Send a test webhook payload for a specific entity ID to a registered webhook",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "name": "endpoint",
+            "in": "path",
+            "required": true,
+            "description": "IGDB v4 endpoint name (e.g. games)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "webhook_id",
+            "in": "path",
+            "required": true,
+            "description": "The registered webhook ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entityId",
+            "in": "query",
+            "required": true,
+            "description": "The ID of the entity on the endpoint to send in the test delivery",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "operationId": "TestWebhook",
+        "responses": {
+          "200": {
+            "description": "Test webhook dispatched"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthFailure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "externalDocs": {
+          "description": "Official documentation:",
+          "url": "https://api-docs.igdb.com/#webhooks"
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "igdbEntityEvent": {
+      "post": {
+        "summary": "Incoming IGDB entity create, update, or delete webhook delivery",
+        "description": "IGDB sends a POST request to your registered webhook URL whenever a subscribed entity is created, updated, or deleted.\nRespond with HTTP 200 within 15 seconds; after 5 failed deliveries the webhook is automatically set to inactive.\n",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "name": "X-Secret",
+            "in": "header",
+            "required": true,
+            "description": "Your registered webhook secret used to verify request authenticity",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Endpoint",
+            "in": "header",
+            "required": true,
+            "description": "The IGDB endpoint name of the entity payload (e.g. games)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Operation",
+            "in": "header",
+            "required": true,
+            "description": "The event operation type",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "create",
+                "update",
+                "delete"
+              ]
+            }
+          },
+          {
+            "name": "User-Agent",
+            "in": "header",
+            "required": true,
+            "description": "Always set to IGDB-Webhook-Bot",
+            "schema": {
+              "type": "string",
+              "const": "IGDB-Webhook-Bot"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Unexpanded entity JSON object for create/update events, or an object containing only the entity ID for delete events",
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "description": "Unexpanded IGDB entity object (for create and update operations)",
+                    "additionalProperties": true
+                  },
+                  {
+                    "$ref": "#/components/schemas/WebhookDeletePayload"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return 200 OK within 15 seconds to acknowledge receipt"
+          }
+        },
+        "externalDocs": {
+          "description": "Official documentation:",
+          "url": "https://api-docs.igdb.com/#webhooks"
+        }
+      }
     }
   },
   "components": {
@@ -9946,6 +10531,195 @@
           "discord"
         ],
         "description": "The platform website  \n1: official  \n2: wikia  \n3: wikipedia  \n4: facebook  \n5: twitter  \n6: twitch  \n8: instagram  \n9: youtube  \n10: iphone  \n11: ipad  \n12: android  \n13: steam  \n14: reddit  \n15: itch  \n16: epicgames  \n17: gog  \n18: discord  \n"
+      },
+      "CountResponse": {
+        "type": "object",
+        "description": "Record count returned by POST /{endpoint}/count",
+        "required": [
+          "count"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Total number of matching records"
+          }
+        }
+      },
+      "DataDumpSummary": {
+        "type": "object",
+        "description": "Summary metadata for an available CSV Data Dump",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "description": "Endpoint name corresponding to the CSV dump"
+          },
+          "file_name": {
+            "type": "string",
+            "description": "CSV file name"
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/UpdatedAt"
+          }
+        }
+      },
+      "DataDumpDetail": {
+        "type": "object",
+        "description": "Presigned S3 download link and schema metadata for an endpoint CSV Data Dump",
+        "properties": {
+          "s3_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Presigned S3 URL valid for 5 minutes"
+          },
+          "endpoint": {
+            "type": "string",
+            "description": "Endpoint name corresponding to the CSV dump"
+          },
+          "file_name": {
+            "type": "string",
+            "description": "CSV file name"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Size of the CSV file in bytes"
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/UpdatedAt"
+          },
+          "schema_version": {
+            "type": "string",
+            "description": "Schema version identifier (changes whenever the dump schema changes)"
+          },
+          "schema": {
+            "type": "object",
+            "description": "Map of CSV column names to IGDB dump data types (e.g. LONG, STRING, LONG[], DOUBLE, TIMESTAMP, UUID)",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "MultiQueryResult": {
+        "type": "object",
+        "description": "Individual named query result within a POST /multiquery response",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "User-supplied result name from the multi-query request"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Total count when querying a /{endpoint}/count sub-query"
+          },
+          "result": {
+            "type": "array",
+            "description": "Array of returned IGDB entity objects when querying a standard endpoint",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        }
+      },
+      "Webhook": {
+        "type": "object",
+        "description": "Registered IGDB webhook subscription",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Destination URL receiving webhook POST requests"
+          },
+          "category": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Numeric category corresponding to the subscribed endpoint"
+          },
+          "sub_category": {
+            "type": "integer",
+            "format": "int32",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "description": "Numeric sub-category corresponding to the subscribed method (0 = create, 1 = delete, 2 = update)"
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether the webhook is currently active (set to false after 5 failed deliveries)"
+          },
+          "api_key": {
+            "type": "string",
+            "description": "Client ID / API key the webhook is associated with"
+          },
+          "secret": {
+            "type": "string",
+            "description": "Secret sent in the X-Secret header of each webhook delivery"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO 8601 timestamp when the webhook was created"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO 8601 timestamp when the webhook was last updated"
+          }
+        }
+      },
+      "WebhookDeletePayload": {
+        "type": "object",
+        "description": "Payload delivered by a delete webhook event (contains only the deleted entity ID)",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID of the deleted entity"
+          }
+        }
+      },
+      "WebhookRegistration": {
+        "type": "object",
+        "description": "Form parameters to register or reactivate a webhook",
+        "required": [
+          "url",
+          "secret",
+          "method"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Prepared HTTPS URL ready to receive webhook POST requests"
+          },
+          "secret": {
+            "type": "string",
+            "description": "Secret string sent back in the X-Secret header for request verification"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "description": "Type of entity events to receive"
+          }
+        }
       }
     },
     "securitySchemes": {
