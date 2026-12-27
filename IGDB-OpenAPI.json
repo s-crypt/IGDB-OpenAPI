@@ -8878,6 +8878,7 @@
             "description": "The name of the platform version"
           },
           "online": {
+            "deprecated": true,
             "type": "string",
             "description": "The online service, like Xbox Live"
           },
