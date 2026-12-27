@@ -133,6 +133,43 @@ paths:
       externalDocs:
         description: "Official documentation:"
         url: https://api-docs.igdb.com/#age-rating-category
+  /age_rating_content_description_types:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: Age Rating Content Description Types
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields checksum,created_at,name,slug,updated_at;
+      operationId: RetrieveAgeRatingContentDescriptionType
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AgeRatingContentDescriptionType"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#age-rating-content-description-type
   /age_rating_content_descriptions:
     post:
       deprecated: true
@@ -319,6 +356,265 @@ paths:
       externalDocs:
         description: "Official documentation:"
         url: https://api-docs.igdb.com/#artwork-type
+  /award_categories:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: A category presented at an award ceremony
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields award_category_icon,award_category_type,award_ceremony,award_entries,checksum,created_at,name,updated_at,voting_type;
+      operationId: RetrieveAwardCategory
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AwardCategory"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#award-category
+  /award_category_icons:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: A category-specific award icon
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields alpha_channel,animated,award_category,checksum,created_at,height,image_id,updated_at,url,width;
+      operationId: RetrieveAwardCategoryIcon
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AwardCategoryIcon"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#award-category-icon
+  /award_category_type_icons:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: The default icon for an award category type
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields alpha_channel,animated,award_category_type,checksum,created_at,height,image_id,updated_at,url,width;
+      operationId: RetrieveAwardCategoryTypeIcon
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AwardCategoryTypeIcon"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#award-category-type-icon
+  /award_category_types:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: A reusable type of video game award category
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields award_categories,award_category_type_icon,checksum,created_at,description,name,slug,updated_at;
+      operationId: RetrieveAwardCategoryType
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AwardCategoryType"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#award-category-type
+  /award_ceremonies:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: An award ceremony held as part of an event
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields award_categories,award_series,checksum,created_at,event,updated_at;
+      operationId: RetrieveAwardCeremony
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AwardCeremony"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#award-ceremony
+  /award_entries:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: A game nominated in an award category
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields award_category,checksum,created_at,game,updated_at,winner;
+      operationId: RetrieveAwardEntry
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AwardEntry"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#award-entry
+  /award_series:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: A recurring series of video game award ceremonies
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields award_ceremonies,checksum,created_at,description,name,slug,updated_at;
+      operationId: RetrieveAwardSeries
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AwardSeries"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#award-series
   /characters:
     post:
       security:
@@ -763,6 +1059,154 @@ paths:
       externalDocs:
         description: "Official documentation:"
         url: https://api-docs.igdb.com/#company-logo
+  /company_sizes:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: Company Size
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields checksum,created_at,name,updated_at;
+      operationId: RetrieveCompanySize
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CompanySize"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#company-size
+  /company_statuses:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: Company Status
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields checksum,created_at,name,updated_at;
+      operationId: RetrieveCompanyStatus
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CompanyStatus"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#company-status
+  /company_type_histories:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: Company Type History
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields checksum,company,company_type,created_at,parent_company,updated_at;
+      operationId: RetrieveCompanyTypeHistory
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CompanyTypeHistory"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#company-type-history
+  /company_types:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: Company Type
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields checksum,created_at,name,updated_at;
+      operationId: RetrieveCompanyType
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CompanyType"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#company-type
   /company_websites:
     post:
       security:
@@ -837,7 +1281,7 @@ paths:
       externalDocs:
         description: "Official documentation:"
         url: https://api-docs.igdb.com/#cover
-  /date_format:
+  /date_formats:
     post:
       security:
         - TwitchOAuth: []
@@ -853,7 +1297,7 @@ paths:
             schema:
               type: string
             example: fields checksum,created_at,format,updated_at;
-      operationId: RetreiveDateFormat
+      operationId: RetrieveDateFormat
       responses:
         "200":
           description: Success
@@ -874,6 +1318,43 @@ paths:
       externalDocs:
         description: "Official documentation:"
         url: https://api-docs.igdb.com/#date-format
+  /entity_types:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: EntityTypes are the subjects of Reports.
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields checksum,created_at,description,name,updated_at;
+      operationId: RetrieveEntityType
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EntityType"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#entity-type
   /events:
     post:
       security:
@@ -1355,6 +1836,43 @@ paths:
       externalDocs:
         description: "Official documentation:"
         url: https://api-docs.igdb.com/#game-mode
+  /game_statuses:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: The release status of the game
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields checksum,created_at,status,updated_at;
+      operationId: RetrieveGameStatus
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GameStatus"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#game-status
   /game_time_to_beats:
     post:
       security:
@@ -1503,6 +2021,80 @@ paths:
       externalDocs:
         description: "Official documentation:"
         url: https://api-docs.igdb.com/#genre
+  /game_types:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: The type that this game is
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields checksum,created_at,type,updated_at;
+      operationId: RetrieveGameType
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GameType"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#game-type
+  /image_types:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: Image Types categorize different kinds of images (covers, logos, artworks)
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields checksum,created_at,name,updated_at;
+      operationId: RetrieveImageType
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ImageType"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#image-type
   /involved_companies:
     post:
       security:
@@ -1651,6 +2243,43 @@ paths:
       externalDocs:
         description: "Official documentation:"
         url: https://api-docs.igdb.com/#language
+  /logos:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: Dedicated game logo images
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields alpha_channel,animated,checksum,game,height,image_id,image_type,url,width;
+      operationId: RetrieveLogo
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Logo"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#logo
   /game_localizations:
     post:
       security:
@@ -1984,6 +2613,43 @@ paths:
       externalDocs:
         description: "Official documentation:"
         url: https://api-docs.igdb.com/#platform
+  /platform_types:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: Types of platforms
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields checksum,created_at,name,updated_at;
+      operationId: RetrievePlatformType
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PlatformType"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#platform-type
   /platform_versions:
     post:
       security:
@@ -2132,7 +2798,7 @@ paths:
       externalDocs:
         description: "Official documentation:"
         url: https://api-docs.igdb.com/#player-perspective
-  /popularity_primatives:
+  /popularity_primitives:
     post:
       security:
         - TwitchOAuth: []
@@ -2147,8 +2813,8 @@ paths:
           text/plain:
             schema:
               type: string
-            example: fields calculated_at,checksum,created_at,game_id,popularity_source,popularity_type,updated_at,value;
-      operationId: RetreivePopularityPrimative
+            example: fields calculated_at,checksum,created_at,external_popularity_source,game_id,popularity_source,popularity_type,updated_at,value;
+      operationId: RetrievePopularityPrimitive
       responses:
         "200":
           description: Success
@@ -2157,7 +2823,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/PopularityPrimative"
+                  $ref: "#/components/schemas/PopularityPrimitive"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -2354,6 +3020,80 @@ paths:
       externalDocs:
         description: "Official documentation:"
         url: https://api-docs.igdb.com/#release-date-status
+  /report_types:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: ReportTypes are classifications of the issue within a Report, identifying the specific reason for the flag, such as a Violation, Duplicate, or Invalid entry.
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields checksum,created_at,name,updated_at;
+      operationId: RetrieveReportType
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ReportType"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#report-type
+  /reports:
+    post:
+      security:
+        - TwitchOAuth: []
+          Client-ID: []
+      summary: A Report provides context about an issue (such as a duplicate or policy violation) flagged for an IGDB entity. When an item is disabled or deleted, the Report is the reason for the status change.
+      tags:
+        - Endpoints
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: fields checksum,created_at,entity_type,report_type,source_item_id,target_item_id,updated_at;
+      operationId: RetrieveReport
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Report"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/AuthFailure"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      externalDocs:
+        description: "Official documentation:"
+        url: https://api-docs.igdb.com/#report
   /screenshots:
     post:
       security:
@@ -2642,16 +3382,22 @@ components:
         category:
           $ref: "#/components/schemas/AgeRatingCategoryEnums"
         content_descriptions:
+          deprecated: true
           type: array
           items:
             $ref: "#/components/schemas/AgeRatingContentDescription/properties/id"
-          description: Array of Age Rating Content Description IDs
+          description: DEPRECATED! Use rating_content_descriptions instead
         rating:
           $ref: "#/components/schemas/AgeRatingEnums"
         rating_category:
-          $ref: "#/components/schemas/AgeRatingCategory"
+          $ref: "#/components/schemas/AgeRatingCategory/properties/id"
+        rating_content_descriptions:
+          type: array
+          items:
+            $ref: "#/components/schemas/AgeRatingContentDescriptionV2/properties/id"
+          description: Array of Age Rating Content Description V2 IDs
         organization:
-          $ref: "#/components/schemas/AgeRatingOrganization"
+          $ref: "#/components/schemas/AgeRatingOrganization/properties/id"
         rating_cover_url:
           type: string
           format: url
@@ -2671,7 +3417,7 @@ components:
           type: string
           description: The rating name
         organization:
-          $ref: "#/components/schemas/Id"
+          $ref: "#/components/schemas/AgeRatingOrganization/properties/id"
         updated_at:
           $ref: "#/components/schemas/UpdatedAt"
         created_at:
@@ -2872,10 +3618,30 @@ components:
         description:
           type: string
           description: A string containing the age rating content descriptions
+        description_type:
+          $ref: "#/components/schemas/AgeRatingContentDescriptionType/properties/id"
+          description: The type of content description
         updated_at:
           $ref: "#/components/schemas/UpdatedAt"
         created_at:
           $ref: "#/components/schemas/CreatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
+    AgeRatingContentDescriptionType:
+      type: object
+      description: Age Rating Content Description Types
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        name:
+          type: string
+        slug:
+          type: string
+          description: A url-safe, unique, lower-case version of the name
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
         checksum:
           $ref: "#/components/schemas/Checksum"
     AgeRatingContentDescriptionCategoryEnums:
@@ -3170,8 +3936,110 @@ components:
           type: boolean
         animated:
           type: boolean
+        artwork_type:
+          $ref: "#/components/schemas/ArtworkTypes/properties/id"
+          description: The artwork type
         game:
           $ref: "#/components/schemas/Games/properties/id"
+        height:
+          type: integer
+          format: int32
+          description: The height of the image in pixels
+        image_id:
+          type: string
+          description: The ID of the image used to construct an IGDB image link
+        image_type:
+          $ref: "#/components/schemas/ImageType/properties/id"
+          description: The image type categorizing this artwork
+        url:
+          type: string
+          format: url
+          description: The website address (URL) of the item
+        width:
+          type: integer
+          format: int32
+          description: The width of the image in pixels
+        checksum:
+          $ref: "#/components/schemas/Checksum"
+    ArtworkTypes:
+      type: object
+      description: Artwork types
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
+        name:
+          type: string
+          description: The artwork type
+        slug:
+          type: string
+          description: A url-safe, unique, lower-case version of the name
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
+    AwardCategory:
+      type: object
+      description: A category presented at an award ceremony
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        award_category_icon:
+          $ref: "#/components/schemas/AwardCategoryIcon/properties/id"
+          description: The category-specific icon, when it overrides the type icon
+        award_category_type:
+          $ref: "#/components/schemas/AwardCategoryType/properties/id"
+          description: The reusable type of this award category
+        award_ceremony:
+          $ref: "#/components/schemas/AwardCeremony/properties/id"
+          description: The ceremony this category belongs to
+        award_entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/AwardEntry/properties/id"
+          description: Games nominated in this award category
+        name:
+          type: string
+          description: The effective display name of the category
+        voting_type:
+          $ref: "#/components/schemas/VotingTypeEnum"
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
+    VotingTypeEnum:
+      type: integer
+      format: int32
+      enum: [1, 2, 3]
+      x-enum-varnames:
+        - jury
+        - public
+        - jury_and_public
+      x-enum-descriptions:
+        - 'jury'
+        - 'public'
+        - 'jury_and_public'
+      description: |
+        How the category winner is selected  
+        1: jury  
+        2: public  
+        3: jury_and_public  
+    AwardCategoryIcon:
+      type: object
+      description: A category-specific award icon
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        alpha_channel:
+          type: boolean
+        animated:
+          type: boolean
+        award_category:
+          $ref: "#/components/schemas/AwardCategory/properties/id"
+          description: The award category associated with this icon
         height:
           type: integer
           format: int32
@@ -3187,20 +4055,141 @@ components:
           type: integer
           format: int32
           description: The width of the image in pixels
-        checksum:
-          $ref: "#/components/schemas/Checksum"
-    ArtworkTypes:
-      type: object
-      description: Official artworks. Resolution and aspect ratio may vary
-      properties:
         created_at:
           $ref: "#/components/schemas/CreatedAt"
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
+    AwardCategoryTypeIcon:
+      type: object
+      description: The default icon for an award category type
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        alpha_channel:
+          type: boolean
+        animated:
+          type: boolean
+        award_category_type:
+          $ref: "#/components/schemas/AwardCategoryType/properties/id"
+          description: The award category type associated with this icon
+        height:
+          type: integer
+          format: int32
+          description: The height of the image in pixels
+        image_id:
+          type: string
+          description: The ID of the image used to construct an IGDB image link
+        url:
+          type: string
+          format: url
+          description: The website address (URL) of the item
+        width:
+          type: integer
+          format: int32
+          description: The width of the image in pixels
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
+    AwardCategoryType:
+      type: object
+      description: A reusable type of video game award category
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        award_categories:
+          type: array
+          items:
+            $ref: "#/components/schemas/AwardCategory/properties/id"
+          description: Award categories using this category type
+        award_category_type_icon:
+          $ref: "#/components/schemas/AwardCategoryTypeIcon/properties/id"
+          description: The default icon for this award category type
+        description:
+          type: string
+          description: A description of the award category type
         name:
           type: string
-          description: The artwork type
+          description: The name of the award category type
         slug:
           type: string
           description: A url-safe, unique, lower-case version of the name
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
+    AwardCeremony:
+      type: object
+      description: An award ceremony held as part of an event
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        award_categories:
+          type: array
+          items:
+            $ref: "#/components/schemas/AwardCategory/properties/id"
+          description: Categories presented at this ceremony
+        award_series:
+          $ref: "#/components/schemas/AwardSeries/properties/id"
+          description: The recurring award series this ceremony belongs to
+        event:
+          $ref: "#/components/schemas/Event/properties/id"
+          description: The event that hosts this award ceremony
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
+    AwardEntry:
+      type: object
+      description: A game nominated in an award category
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        award_category:
+          $ref: "#/components/schemas/AwardCategory/properties/id"
+          description: The award category this entry belongs to
+        game:
+          $ref: "#/components/schemas/Games/properties/id"
+          description: The nominated game
+        winner:
+          type: boolean
+          description: Whether this entry won the category
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
+    AwardSeries:
+      type: object
+      description: A recurring series of video game award ceremonies
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        award_ceremonies:
+          type: array
+          items:
+            $ref: "#/components/schemas/AwardCeremony/properties/id"
+          description: Ceremonies in this award series
+        description:
+          type: string
+          description: A description of the award series
+        name:
+          type: string
+          description: The name of the award series
+        slug:
+          type: string
+          description: A url-safe, unique, lower-case version of the name
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
         updated_at:
           $ref: "#/components/schemas/UpdatedAt"
         checksum:
@@ -3394,7 +4383,7 @@ components:
         game:
           $ref: "#/components/schemas/Games/properties/id"
         collection:
-          type: string
+          $ref: "#/components/schemas/Collection/properties/id"
           description: Reference ID for Collection
         type:
           $ref: "#/components/schemas/CollectionMembershipType/properties/id"
@@ -3499,8 +4488,16 @@ components:
           format: int64
           description: The date when a compnay got a new ID
         changed_company_id:
-          type: string
+          $ref: "#/components/schemas/Company/properties/id"
           description: The new ID for a company that has gone through a merger or restructuring
+        company_size:
+          $ref: "#/components/schemas/CompanySize/properties/id"
+          description: The size of the company
+        company_type_histories:
+          type: array
+          items:
+            $ref: "#/components/schemas/CompanyTypeHistory/properties/id"
+          description: Historical types of the company
         country:
           type: integer
           format: int32
@@ -3536,6 +4533,9 @@ components:
           $ref: "#/components/schemas/StartDateCategoryEnum"
         start_date_format:
           $ref: "#/components/schemas/DateFormat/properties/id"
+        status:
+          $ref: "#/components/schemas/CompanyStatus/properties/id"
+          description: The status of the company
         updated_at:
           $ref: "#/components/schemas/UpdatedAt"
         url:
@@ -3641,6 +4641,69 @@ components:
           description: The width of the image in pixels
         checksum:
           $ref: "#/components/schemas/Checksum"
+    CompanySize:
+      type: object
+      description: Company Size
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        name:
+          type: string
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
+    CompanyStatus:
+      type: object
+      description: Company Status
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        name:
+          type: string
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
+    CompanyTypeHistory:
+      type: object
+      description: Company Type History
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        company:
+          $ref: "#/components/schemas/Company/properties/id"
+          description: The company
+        company_type:
+          $ref: "#/components/schemas/CompanyType/properties/id"
+          description: The type of company
+        parent_company:
+          $ref: "#/components/schemas/Company/properties/id"
+          description: The parent company
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
+    CompanyType:
+      type: object
+      description: Company Type
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        name:
+          type: string
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
     CompanyWebsite:
       type: object
       description: A company's website links
@@ -3733,7 +4796,7 @@ components:
           $ref: "#/components/schemas/Games/properties/id"
           description: The game this cover is associated with. If it is empty then this cover belongs to a game_localization, which can be found under game_localization field
         game_localization:
-          type: string
+          $ref: "#/components/schemas/GameLocalization/properties/id"
           description: Reference ID for Game Localization this cover might be associated with
         height:
           type: integer
@@ -3742,6 +4805,9 @@ components:
         image_id:
           type: string
           description: The ID of the image used to construct an IGDB image link
+        image_type:
+          $ref: "#/components/schemas/ImageType/properties/id"
+          description: The image type categorizing this cover
         url:
           type: string
           format: url
@@ -3771,12 +4837,31 @@ components:
           $ref: "#/components/schemas/CreatedAt"
         checksum:
           $ref: "#/components/schemas/Checksum"
+    EntityType:
+      type: object
+      description: EntityTypes are the subjects of Reports.
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        name:
+          type: string
+        description:
+          type: string
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
     Event:
       type: object
       description: Gaming events like GamesCom, Tokyo Game Show, PAX, or GSL
       properties:
         id:
           $ref: "#/components/schemas/Id"
+        award_ceremony:
+          $ref: "#/components/schemas/AwardCeremony/properties/id"
+          description: The award ceremony hosted by this event
         name:
           type: string
           description: The name of the event
@@ -3932,7 +5017,7 @@ components:
         age_ratings:
           type: array
           items:
-            $ref: "#/components/schemas/AgeRatingEnums"
+            $ref: "#/components/schemas/AgeRating/properties/id"
         aggregated_rating:
           type: number
           format: double
@@ -3949,6 +5034,11 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Artwork/properties/id"
+        award_entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/AwardEntry/properties/id"
+          description: Award entries for this game
         bundles:
           type: array
           items:
@@ -3957,6 +5047,11 @@ components:
           $ref: "#/components/schemas/GameCategoryEnums"
         game_type:
           $ref: "#/components/schemas/GameType/properties/id"
+        collection:
+          deprecated: true
+          allOf:
+            - $ref: "#/components/schemas/Collection/properties/id"
+          description: DEPRECATED! Use collections instead
         collections:
           type: array
           items:
@@ -3969,6 +5064,11 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Games/properties/id"
+        executables:
+          type: array
+          items:
+            $ref: "#/components/schemas/Executable/properties/id"
+          description: Executable files associated with this game
         expanded_games:
           type: array
           items:
@@ -3985,17 +5085,22 @@ components:
           type: integer
           format: int64
           description: The first release date for this game
+        follows:
+          deprecated: true
+          type: integer
+          format: int32
+          description: DEPRECATED! - To be removed
         forks:
           type: array
           items:
             $ref: "#/components/schemas/Games/properties/id"
         franchise:
-          type: string
+          $ref: "#/components/schemas/Franchise/properties/id"
           description: The main franchise
         franchises:
           type: array
           items:
-            $ref: "#/components/schemas/Games/properties/id"
+            $ref: "#/components/schemas/Franchise/properties/id"
           description: Other franchises the game belongs to
         game_engines:
           type: array
@@ -4024,7 +5129,7 @@ components:
         involved_companies:
           type: array
           items:
-            $ref: "#/components/schemas/Company/properties/id"
+            $ref: "#/components/schemas/InvolvedCompany/properties/id"
           description: Companies who developed this game
         keywords:
           type: array
@@ -4139,9 +5244,7 @@ components:
           format: url
           description: The website address (URL) of the item
         version_parent:
-          type: array
-          items:
-            $ref: "#/components/schemas/Games/properties/id"
+          $ref: "#/components/schemas/Games/properties/id"
           description: If a version, this is the main game
         version_title:
           type: string
@@ -4603,7 +5706,7 @@ components:
         values:
           type: array
           items:
-            $ref: "#/components/schemas/GameVersionFeatures/properties/id"
+            $ref: "#/components/schemas/GameVersionFeatureValue/properties/id"
           description: The bool/text value of the feature
         checksum:
           $ref: "#/components/schemas/Checksum"
@@ -4677,6 +5780,20 @@ components:
           description: The website address (URL) of the item
         checksum:
           $ref: "#/components/schemas/Checksum"
+    ImageType:
+      type: object
+      description: Image Types categorize different kinds of images (covers, logos, artworks)
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        name:
+          type: string
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
     InvolvedCompany:
       type: object
       description: Involved companies
@@ -4691,7 +5808,7 @@ components:
           type: boolean
           description: Is the company a/the developer?
         game:
-          $ref: "#/components/schemas/Company/properties/id"
+          $ref: "#/components/schemas/Games/properties/id"
         porting:
           type: boolean
           description: Did the company port the game?
@@ -4791,6 +5908,39 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         checksum:
           $ref: "#/components/schemas/Checksum"
+    Logo:
+      type: object
+      description: Dedicated game logo images
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        alpha_channel:
+          type: boolean
+        animated:
+          type: boolean
+        game:
+          $ref: "#/components/schemas/Games/properties/id"
+          description: The game this logo is associated with
+        height:
+          type: integer
+          format: int32
+          description: The height of the image in pixels
+        image_id:
+          type: string
+          description: The ID of the image used to construct an IGDB image link
+        image_type:
+          $ref: "#/components/schemas/ImageType/properties/id"
+          description: The image type categorizing this logo
+        url:
+          type: string
+          format: url
+          description: The website address (URL) of the item
+        width:
+          type: integer
+          format: int32
+          description: The width of the image in pixels
+        checksum:
+          $ref: "#/components/schemas/Checksum"
     LanguageSupportType:
       type: object
       description: Language Support Types contains the identifiers for the support types that Language Support uses.
@@ -4814,7 +5964,7 @@ components:
       properties:
         id:
           $ref: "#/components/schemas/Id"
-        camapigncoop:
+        campaigncoop:
           type: boolean
           description: True if the game supports campaign coop
         dropin:
@@ -4826,9 +5976,9 @@ components:
           type: boolean
           description: True if the game supports LAN coop
         offlinecoop:
-          type: integer
+          type: boolean
           description: True if the game supports offline coop
-        offliencoopmax:
+        offlinecoopmax:
           type: integer
           format: int32
           description: Maximum number of offline players in offline coop
@@ -5227,11 +6377,11 @@ components:
       description: The main website for the platform
       properties:
         id:
-          type: integer
-          format: int32
-          description: The IGDB object unique identifier
+          $ref: "#/components/schemas/Id"
         category:
           $ref: "#/components/schemas/PlatformWebsiteCategoryEnums"
+        type:
+          $ref: "#/components/schemas/WebsiteType/properties/id"
         trusted:
           type: boolean
         url:
@@ -5241,6 +6391,7 @@ components:
         checksum:
           $ref: "#/components/schemas/Checksum"
     PlatformWebsiteCategoryEnums:
+      deprecated: true
       type: integer
       format: int32
       enum: [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
@@ -5327,9 +6478,9 @@ components:
           description: The website address (URL) of the item
         checksum:
           $ref: "#/components/schemas/Checksum"
-    PopularityPrimative:
+    PopularityPrimitive:
       type: object
-      description: Lists abailable primatives with their source and popularity type
+      description: Lists available primitives with their source and popularity type
       properties:
         id:
           $ref: "#/components/schemas/Id"
@@ -5342,17 +6493,19 @@ components:
         external_popularity_source:
           $ref: "#/components/schemas/ExternalGameSource/properties/id"
         value:
-          type: integer
-          format: int32
+          type: number
+          format: double
           description: The rating value
         calculated_at:
           type: integer
           format: int64
-          description: Timestamp of when the primatives were calculated
+          description: Timestamp of when the primitives were calculated
         created_at:
           $ref: "#/components/schemas/CreatedAt"
         updated_at:
           $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
     PopularityPrimitiveEnum:
       deprecated: true
       type: integer
@@ -5366,7 +6519,7 @@ components:
         121: IGDB
     PopularityType:
       type: object
-      description: Describes what type of popularity primative or popularity indicator the popularity indicator the popularity value is
+      description: Describes what type of popularity primitive or popularity indicator the popularity value is
       properties:
         id:
           $ref: "#/components/schemas/Id"
@@ -5382,9 +6535,7 @@ components:
         updated_at:
           $ref: "#/components/schemas/UpdatedAt"
         checksum:
-          type: string
-          format: uuid
-          description: The IGDB object unique identifier
+          $ref: "#/components/schemas/Checksum"
     PopularityTypeEnum:
       deprecated: true
       type: integer
@@ -5406,13 +6557,13 @@ components:
           type: string
           description: The name of the region
         category:
-          format: string
+          type: string
           enum:
             - locale
             - continent
           description: Whether the region is a local or continent
         identifier:
-          format: string
+          type: string
           description: This is the identifier of each region
         created_at:
           $ref: "#/components/schemas/CreatedAt"
@@ -5432,6 +6583,10 @@ components:
           $ref: "#/components/schemas/DateFormat/properties/id"
         created_at:
           $ref: "#/components/schemas/CreatedAt"
+        d:
+          type: integer
+          format: int32
+          description: The day of the month as an integer
         date:
           type: integer
           format: int64
@@ -5451,6 +6606,9 @@ components:
           $ref: "#/components/schemas/ReleaseDateRegionEnum"
         release_region:
           $ref: "#/components/schemas/ReleaseDateRegion/properties/id"
+        status:
+          $ref: "#/components/schemas/ReleaseDateStatus/properties/id"
+          description: The status of the release
         updated_at:
           $ref: "#/components/schemas/UpdatedAt"
         y:
@@ -5564,6 +6722,46 @@ components:
           $ref: "#/components/schemas/UpdatedAt"
         checksum:
           $ref: "#/components/schemas/Checksum"
+    ReportType:
+      type: object
+      description: ReportTypes are classifications of the issue within a Report, identifying the specific reason for the flag, such as a Violation, Duplicate, or Invalid entry.
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        name:
+          type: string
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
+    Report:
+      type: object
+      description: A Report provides context about an issue (such as a duplicate or policy violation) flagged for an IGDB entity. When an item is disabled or deleted, the Report is the reason for the status change.
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        entity_type:
+          $ref: "#/components/schemas/EntityType/properties/id"
+          description: The type of entity that the report refers to
+        report_type:
+          $ref: "#/components/schemas/ReportType/properties/id"
+          description: The type of the report
+        source_item_id:
+          type: integer
+          format: int32
+          description: The entity that the report refers to
+        target_item_id:
+          type: integer
+          format: int32
+          description: The entity that the report targets (if applicable), example replacement game for a Duplicate violation
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
+        updated_at:
+          $ref: "#/components/schemas/UpdatedAt"
+        checksum:
+          $ref: "#/components/schemas/Checksum"
     Screenshot:
       type: object
       description: Screenshots of games
@@ -5633,6 +6831,8 @@ components:
       properties:
         id:
           $ref: "#/components/schemas/Id"
+        created_at:
+          $ref: "#/components/schemas/CreatedAt"
         name:
           type: string
           description: The name of the theme
